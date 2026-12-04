@@ -1,6 +1,7 @@
 {
     "description": "Test tooling for the PHP exercises. This project is not a package.",
     "type": "project",
+    "license": "MIT",
     "require": {
         "php": ">=8.5"
     },
