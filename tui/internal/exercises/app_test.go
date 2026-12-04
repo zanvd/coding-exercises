@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -313,7 +314,8 @@ func TestApp_Run_Suite(t *testing.T) {
 		t.Fatalf("ran in %q, want a directory under %s", lines, scratchRoot)
 	}
 	// The copy holds the exercise's files and the suite's, but not the solutions.
-	if diff := cmp.Diff([]string{"a01.py", "test_a01.py", "test_a01_suite.py"}, lines[1:]); diff != "" {
+	files := slices.Sorted(slices.Values(lines[1:]))
+	if diff := cmp.Diff([]string{"a01.py", "test_a01.py", "test_a01_suite.py"}, files); diff != "" {
 		t.Errorf("scratch files mismatch (-want, +got):\n%s", diff)
 	}
 	// The copy is gone.

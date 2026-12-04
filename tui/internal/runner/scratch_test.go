@@ -86,7 +86,7 @@ func TestRunSuite_FillsScratchDirectory(t *testing.T) {
 	var lockedDuring bool
 	build := func(d string) (Command, error) {
 		dir = d
-		c := shell(t, "find . -type f ! -name .lock | sort")
+		c := shell(t, "find . -type f ! -name .lock")
 		c.Dir = d
 		return c, nil
 	}
@@ -102,6 +102,7 @@ func TestRunSuite_FillsScratchDirectory(t *testing.T) {
 	want := []string{
 		"./a01.py", "./data/input.txt", "./helpers/conftest.py", "./hints.yaml", "./test_a01.py", "./test_a01_suite.py",
 	}
+	slices.Sort(lines)
 	if diff := cmp.Diff(want, lines); diff != "" {
 		t.Errorf("files in the scratch directory (-want, +got):\n%s", diff)
 	}
