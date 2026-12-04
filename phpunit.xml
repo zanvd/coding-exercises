@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Shared by every PHP exercise. PHPUnit only looks for its configuration in the working directory, so the commands
+    pass it with -c. Warnings, notices and deprecations from the code under test fail the run.
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         colors="true"
+         recordTestRunHistory="false"
+         displayDetailsOnAllIssues="true"
+         failOnDeprecation="true"
+         failOnNotice="true"
+         failOnWarning="true"
+         failOnRisky="true">
+    <php>
+        <ini name="error_reporting" value="-1"/>
+    </php>
+</phpunit>

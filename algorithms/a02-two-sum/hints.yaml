@@ -1,0 +1,5 @@
+hints:
+  - level: 1
+    text: For each number, ask what value would complete the pair, and whether you have already seen it.
+  - level: 2
+    text: Scan once from left to right and remember each value's index. Before storing the current value, look up `target - value`; if it is present, you have a pair whose first index is smaller.

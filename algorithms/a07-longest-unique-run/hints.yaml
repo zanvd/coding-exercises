@@ -1,0 +1,10 @@
+hints:
+  - level: 1
+    text: Keep a window with no repeats. When a repeat appears, move the window's left edge, but never backwards (test `"abba"`).
+  - level: 2
+    text: Store each character's last seen index. On a repeat, jump the left edge to one past that index if that is further right than the current left edge; otherwise leave it alone.
+  - level: 3
+    text: |
+      Maintain `left` and a map from character to its most recent index. For each `right`,
+      set `left = max(left, last[ch] + 1)` when the character was seen, then update
+      `last[ch] = right` and the best length to `right - left + 1`.

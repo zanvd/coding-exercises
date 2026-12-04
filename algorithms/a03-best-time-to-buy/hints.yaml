@@ -1,0 +1,5 @@
+hints:
+  - level: 1
+    text: Scanning left to right, you only need to remember one number from the past.
+  - level: 2
+    text: Remember the cheapest price seen so far. At each day, the best sale ending today is today's price minus that minimum; keep the largest such difference.

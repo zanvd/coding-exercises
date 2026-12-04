@@ -1,0 +1,11 @@
+hints:
+  - level: 1
+    text: Many languages offer an insertion-ordered map that can move a key to the end and evict the oldest one. For your own linked list, sentinel head and tail nodes remove the edge cases.
+  - level: 2
+    text: Store node references in the dictionary. A use unlinks the node and relinks it at the front; eviction removes the node just before the tail sentinel and deletes its key from the dictionary.
+  - level: 3
+    text: |
+      Keep `head <-> ... <-> tail` with both sentinels. `get` looks up the node, unlinks
+      it and inserts it after `head`. `put` updates and promotes an existing node, or
+      inserts a new one after `head` and, if over capacity, removes `tail.prev` from both
+      the list and the dictionary.

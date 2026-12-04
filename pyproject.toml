@@ -1,0 +1,4 @@
+# pytest configuration only: this project is not a package.
+[tool.pytest.ini_options]
+testpaths = ["algorithms", "challenges"]
+addopts = "-q --ignore-glob='*/suite/*'"

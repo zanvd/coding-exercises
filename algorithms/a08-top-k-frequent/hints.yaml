@@ -1,0 +1,10 @@
+hints:
+  - level: 1
+    text: Count first. Then you need the k best items under a two-part key.
+  - level: 2
+    text: Sort the distinct values by the key `(-count, value)` and slice the first k, or use a bounded heap of size k with the same key.
+  - level: 3
+    text: |
+      Count the values, then keep only the k best distinct values under a composite key:
+      count descending, then value ascending. A bounded heap of size k avoids sorting
+      every distinct value; a full sort followed by a slice is also acceptable.

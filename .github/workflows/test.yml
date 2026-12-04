@@ -1,0 +1,60 @@
+name: test
+
+on:
+  push:
+    branches: ["**"]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: tui/go.mod
+          cache-dependency-path: tui/go.sum
+      - name: Lint and test
+        run: make -C tui lint test
+
+  solutions:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [python, go, php, typescript]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        if: matrix.lang == 'python'
+        with:
+          python-version-file: .python-version
+      - uses: actions/setup-go@v5
+        if: matrix.lang == 'go'
+        with:
+          go-version-file: go.mod
+      - uses: shivammathur/setup-php@v2
+        if: matrix.lang == 'php'
+        with:
+          php-version: "8.5"
+          tools: composer
+      - uses: actions/setup-node@v4
+        if: matrix.lang == 'typescript'
+        with:
+          node-version: "26"
+          cache: npm
+      - name: Install dependencies
+        run: |
+          case "${{ matrix.lang }}" in
+            python) pip install pytest==9.2.0 ;;
+            php) composer install --no-interaction --no-progress ;;
+            typescript) npm ci ;;
+          esac
+      - name: Run visible and suite tests on the solutions
+        run: make suite LANG=${{ matrix.lang }} SOURCE=solution

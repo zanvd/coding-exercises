@@ -1,0 +1,11 @@
+hints:
+  - level: 1
+    text: Use two indices that move toward each other.
+  - level: 2
+    text: Skip characters that are not alphanumeric before each comparison, and compare case-insensitively. Stop when the indices meet or cross.
+  - level: 3
+    text: |
+      Keep `left = 0` and `right = len(s) - 1`. Advance each index past non-alphanumeric
+      characters, compare the case-folded `s[left]` with the case-folded `s[right]`, then
+      move both inward. If nothing mismatches before `left >= right`, the string is a
+      palindrome.

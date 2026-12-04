@@ -1,0 +1,11 @@
+hints:
+  - level: 1
+    text: Track which digits are used in each row, column and box. Fill the most constrained empty cell first.
+  - level: 2
+    text: Represent the used digits of each row, column and box as bit masks. At each search step, scan the empty cells, compute each cell's candidate mask and branch on the one with the fewest candidates.
+  - level: 3
+    text: |
+      Copy the grid before solving and build the masks from the givens. Recursively pick
+      the empty cell with the smallest non-zero candidate set; if a cell has no
+      candidates, fail. Try each candidate, updating its row/column/box mask, and undo the
+      mask and cell on backtrack. Return the copy only when no empty cell remains.

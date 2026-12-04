@@ -1,0 +1,5 @@
+hints:
+  - level: 1
+    text: The most recently opened bracket must be the first one closed.
+  - level: 2
+    text: Keep a stack of opening brackets. A closing bracket must match the top of the stack; at the end the stack must be empty.

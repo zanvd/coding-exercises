@@ -1,0 +1,11 @@
+hints:
+  - level: 1
+    text: Compare the first i characters of `a` with the first j of `b`. The last step was an insert, a delete, a substitution or a free match.
+  - level: 2
+    text: The recurrence needs only the previous row of the table. Iterate along the longer string and keep one row sized for the shorter one, which gives the required space bound.
+  - level: 3
+    text: |
+      Initialize `prev = 0..len(shorter)`. For each character of the longer string, build
+      `cur` with `cur[0] = i`, then for each position j take the minimum of
+      `prev[j] + 1` (delete), `cur[j-1] + 1` (insert) and `prev[j-1]` (match or
+      substitution). Swap the rows at the end.

@@ -1,0 +1,13 @@
+{
+    "description": "Test tooling for the PHP exercises. This project is not a package.",
+    "type": "project",
+    "require": {
+        "php": ">=8.5"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^13.4"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

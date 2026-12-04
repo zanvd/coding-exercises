@@ -1,0 +1,13 @@
+hints:
+  - level: 1
+    text: Guard every conversion so a failed parse marks the line malformed instead of crashing. A lazy stream of lines can be consumed only once.
+  - level: 2
+    text: Split the line into five fields, then validate method, timestamp, status and the `ms` suffix separately. In `summarize`, accumulate everything during one loop and compute the percentile after sorting the collected durations.
+  - level: 3
+    text: |
+      Check the timestamp's exact shape first (four digits, then two-digit fields, an
+      upper-case `T` and `Z`), because date parsers are often more lenient than the spec,
+      then parse it with the format `%Y-%m-%dT%H:%M:%SZ` and treat it as UTC. For
+      the nearest-rank p95 use `ceil(0.95 * n) - 1` as the index into the sorted
+      durations. Keep `(ms, index, path)` so the
+      slowest list can break ties by request order.

@@ -1,0 +1,5 @@
+hints:
+  - level: 1
+    text: Always expand the cheapest unexplored node next, and record each node's predecessor.
+  - level: 2
+    text: Use a priority queue keyed by distance. When you settle the goal you can stop; rebuild the route by walking the predecessor links backwards from the goal.

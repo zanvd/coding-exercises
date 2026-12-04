@@ -1,0 +1,44 @@
+timeout: 30s
+
+update:
+  repo: https://github.com/zanvd/coding-exercises
+
+languages:
+  python:
+    name: Python
+    stub_file: "{id}.py"
+    test_file: "test_{id}.py"
+    suite_file: "test_{id}_suite.py"
+    test_cmd: ["pytest", "test_{id}.py"]
+    suite_cmd: ["pytest", "-o", "addopts=", "."]
+    path: ["{root}/.venv/bin"]
+    dockerfile: docker/python.Dockerfile
+
+  go:
+    name: Go
+    stub_file: "{id}.go"
+    test_file: "{id}_test.go"
+    suite_file: "{id}_suite_test.go"
+    test_cmd: ["go", "test", "."]
+    suite_cmd: ["go", "test", "-tags", "suite", "."]
+    dockerfile: docker/go.Dockerfile
+
+  php:
+    name: PHP
+    stub_file: "{Id}.php"
+    test_file: "{Id}Test.php"
+    suite_file: "{Id}SuiteTest.php"
+    test_cmd: ["phpunit", "-c", "{root}/phpunit.xml", "{Id}Test.php"]
+    suite_cmd: ["phpunit", "-c", "{root}/phpunit.xml", "."]
+    path: ["{root}/vendor/bin"]
+    dockerfile: docker/php.Dockerfile
+
+  typescript:
+    name: TypeScript
+    stub_file: "{id}.ts"
+    test_file: "{id}.test.ts"
+    suite_file: "{id}.suite.test.ts"
+    test_cmd: ["vitest", "run", "-c", "{root}/vitest.config.ts", "{id}.test.ts"]
+    suite_cmd: ["vitest", "run", "-c", "{root}/vitest.config.ts"]
+    path: ["{root}/node_modules/.bin"]
+    dockerfile: docker/typescript.Dockerfile

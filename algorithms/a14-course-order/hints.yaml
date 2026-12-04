@@ -1,0 +1,5 @@
+hints:
+  - level: 1
+    text: A course with no remaining prerequisites can be taken now. If none are free before you've taken all n, there's a cycle.
+  - level: 2
+    text: Kahn's algorithm. Count incoming prerequisite edges per course, queue the courses with count zero, and decrement counts as each course is emitted.

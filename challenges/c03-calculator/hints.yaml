@@ -1,0 +1,11 @@
+hints:
+  - level: 1
+    text: "Write the grammar before the code: one function per precedence level. Where `**` sits relative to unary minus decides `-2 ** 2`. Check that every token was consumed."
+  - level: 2
+    text: Use recursive descent with `expression` → `term` → `unary` → `power` → `primary`. Make `**` parse its right side through `unary` so it is right-associative and accepts `2 ** -1`.
+  - level: 3
+    text: |
+      For the tokenizer, scan the ASCII digits `0`–`9` and dots into a number token, merge two adjacent
+      stars into `**`, accept single-operator characters, and report an error for anything else.
+      The parser keeps an index and a `peek()`; `primary` handles parentheses, `power`
+      loops once more into `unary`, and `expression`/`term` loop left-associatively.

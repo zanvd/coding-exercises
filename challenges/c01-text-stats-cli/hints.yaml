@@ -1,0 +1,11 @@
+hints:
+  - level: 1
+    text: A regular expression that matches all words does most of `tokenize`. Have `main` take its arguments as a parameter instead of reading them globally, which is what makes it testable.
+  - level: 2
+    text: Lowercase first, then match runs of the ASCII letters `a`–`z`, the digits `0`–`9` and apostrophes; trimming apostrophes from both ends handles the quotation marks. Build `top` by sorting the counted pairs on `(-count, word)`.
+  - level: 3
+    text: |
+      Declare a positional `path`, a `--top` option (integer) and a `--json` flag, then
+      parse the argument list passed to `main`. Read standard input when the path is `-`,
+      handle the missing-file error, and print the report line by line so the expected
+      trailing newline comes naturally.

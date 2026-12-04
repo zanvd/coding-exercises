@@ -1,0 +1,11 @@
+hints:
+  - level: 1
+    text: For `count`, keep counts up to date on every write. For rollback, record what each change overwrote (including "key didn't exist") instead of snapshotting the store.
+  - level: 2
+    text: Maintain a stack of undo logs, one per open transaction. Each write appends `(key, previous value or missing marker)` to the top log. Rollback replays the top log backwards and must not log its own restores into the outer transaction.
+  - level: 3
+    text: |
+      Keep `values` and a count map per distinct value. `set`/`delete` adjust the count
+      immediately. On commit, clear the whole stack. On rollback, pop the innermost log
+      and restore each entry in reverse, updating counts as well; restore using internal
+      helpers that bypass logging.

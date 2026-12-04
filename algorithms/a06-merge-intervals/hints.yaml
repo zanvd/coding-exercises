@@ -1,0 +1,5 @@
+hints:
+  - level: 1
+    text: After sorting, each interval either extends the last merged one or starts a new one. Don't reuse the input's inner lists.
+  - level: 2
+    text: Sort a copy by start. Compare each interval's start with the end of the last result interval; extend or append. Build fresh `[start, end]` lists so the input stays untouched.

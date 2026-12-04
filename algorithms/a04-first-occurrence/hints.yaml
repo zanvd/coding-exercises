@@ -1,0 +1,10 @@
+hints:
+  - level: 1
+    text: Finding the target isn't the end, because an earlier copy may exist. Keep a range that always contains the answer.
+  - level: 2
+    text: Use a lower-bound search. When the middle value is greater than or equal to the target, keep searching left including that midpoint; when it is smaller, move right.
+  - level: 3
+    text: |
+      Keep a half-open range `[lo, hi)`. If `nums[mid] < target`, set `lo = mid + 1`;
+      otherwise set `hi = mid`. At the end, `lo` is the first position whose value is at
+      least the target — check whether it holds the target.

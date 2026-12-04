@@ -1,0 +1,10 @@
+hints:
+  - level: 1
+    text: Work out the answer for every amount from 0 up to `amount`.
+  - level: 2
+    text: Keep a table where entry i is the fewest coins for amount i. Entry 0 is 0; every other entry is one plus the best entry among `i - coin`, ignoring negative amounts.
+  - level: 3
+    text: |
+      Use a table of size `amount + 1` filled with infinity. For each amount from 1 to
+      `amount`, try every coin not larger than the amount and take the minimum of
+      `table[amount - coin] + 1`. Return -1 if the final entry is still infinity.

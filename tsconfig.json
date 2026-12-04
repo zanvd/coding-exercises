@@ -1,0 +1,17 @@
+{
+  // For the editor and `npx tsc`. Vitest only strips the types and doesn't check them.
+  "compilerOptions": {
+    "target": "es2024",
+    "lib": ["es2024"],
+    "module": "nodenext",
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true
+  },
+  "include": ["algorithms", "challenges", "vitest.config.ts"],
+  // A suite test imports the stub as ./<id>.ts, which is only next to it once suite/ is copied on top of the exercise.
+  "exclude": ["**/suite"]
+}

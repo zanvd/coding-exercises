@@ -1,0 +1,14 @@
+{
+  "name": "exercises",
+  "private": true,
+  "description": "Test tooling for the TypeScript exercises. This project is not a package.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

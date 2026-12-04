@@ -1,0 +1,5 @@
+hints:
+  - level: 1
+    text: Depth suits recursion; levels suit a queue processed one level at a time.
+  - level: 2
+    text: For depth, a leaf contributes 1 and an empty child contributes 0. For levels, process the queue's current length as one level, then enqueue the next generation.

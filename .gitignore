@@ -1,0 +1,29 @@
+.idea/
+
+# Project
+.tmp/
+.make-tmp/
+# TUI binary
+/exercises
+/.exercises.*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+.coverage
+*.log
+dist/
+build/
+
+# Go
+*.test
+
+# PHP
+/vendor/
+.phpunit.result.cache
+
+# TypeScript
+/node_modules/

@@ -1,0 +1,10 @@
+hints:
+  - level: 1
+    text: Most languages limit recursion depth, and the last grid holds 90,000 land cells, so use an explicit stack or queue.
+  - level: 2
+    text: Scan every cell. When you find unvisited land, count a new island and flood-fill it with a stack, marking cells as visited as you push them.
+  - level: 3
+    text: |
+      Copy the grid into mutable rows. For each cell equal to `"1"`, increment the count
+      and push its coordinates. While the stack is non-empty, pop a cell, mark it `"0"`,
+      and push its four in-bounds neighbours that are still `"1"`.
