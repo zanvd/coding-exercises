@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" width="128" alt="Coding Exercises logo"></p>
+
 # Coding Exercises
 
 A self-contained set of algorithm exercises (`a01`–`a15`) and longer code challenges (`c01`–`c05`) in
