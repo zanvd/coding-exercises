@@ -1,4 +1,16 @@
 <p align="center"><img src="assets/logo.svg" width="128" alt="Coding Exercises logo"></p>
+<p align="center">
+  <a href="https://github.com/zanvd/coding-exercises/actions/workflows/test.yml">
+    <img src="https://github.com/zanvd/coding-exercises/actions/workflows/test.yml/badge.svg" alt="test">
+  </a>
+  <a href="https://github.com/zanvd/coding-exercises/actions/workflows/release.yml">
+    <img src="https://github.com/zanvd/coding-exercises/actions/workflows/release.yml/badge.svg" alt="release">
+  </a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/zanvd/coding-exercises" alt="MIT license"></a>
+  <a href="https://github.com/zanvd/coding-exercises/releases/latest">
+    <img src="https://img.shields.io/github/v/release/zanvd/coding-exercises" alt="latest release">
+  </a>
+</p>
 
 # Coding Exercises
 
